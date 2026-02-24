@@ -1,0 +1,4 @@
+livekit-agents>=0.11.2
+livekit-plugins-silero
+livekit-plugins-openai
+python-dotenv
