@@ -10,7 +10,7 @@ A real-time voice agent built using LiveKit's Python agents framework. This agen
 
 ## Prerequisites
 
-- [Python 3.9+](https://www.python.org/downloads/)
+- **[Python 3.9+](https://www.python.org/downloads/)** (The SDK requires Python 3.9 or newer. Python 3.7 will not work!)
 - [LiveKit Cloud](https://cloud.livekit.io/) account and project credentials.
 - [OpenAI](https://platform.openai.com/) API account for STT (Whisper) and TTS.
 

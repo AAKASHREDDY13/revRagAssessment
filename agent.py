@@ -4,7 +4,7 @@ import time
 
 from dotenv import load_dotenv
 from livekit.agents import AutoSubscribe, JobContext, JobProcess, WorkerOptions, cli, llm
-from livekit.agents.pipeline import VoicePipelineAgent
+from livekit.agents.voice import Agent
 from livekit.plugins import openai, silero
 
 # Load environment variables (LIVEKIT_URL, LIVEKIT_API_KEY, LIVEKIT_API_SECRET, OPENAI_API_KEY)
@@ -30,22 +30,19 @@ async def entrypoint(ctx: JobContext):
 
     # 2. Instruct the LLM to behave exactly as requested: 
     # Respond with "You said: <text>" and nothing else.
-    initial_ctx = llm.ChatContext().append(
-        role="system",
-        text=(
-            "You are a strict repetition bot designed for real-time voice latency testing. "
-            "Whenever the user says something, you MUST reply with exactly: 'You said: ' followed by their exact words. "
-            "Do not add any other commentary, formatting, or text. Do not answer questions. Just repeat."
-        ),
+    instructions = (
+        "You are a strict repetition bot designed for real-time voice latency testing. "
+        "Whenever the user says something, you MUST reply with exactly: 'You said: ' followed by their exact words. "
+        "Do not add any other commentary, formatting, or text. Do not answer questions. Just repeat."
     )
 
-    # 3. Create the VoicePipelineAgent (handles VAD, STT, LLM, TTS, and Interruptions natively)
-    agent = VoicePipelineAgent(
+    # 3. Create the Agent (handles VAD, STT, LLM, TTS, and Interruptions natively)
+    agent = Agent(
         vad=ctx.proc.userdata["vad"],
         stt=openai.STT(),
         llm=openai.LLM(),
         tts=openai.TTS(),
-        chat_ctx=initial_ctx,
+        instructions=instructions,
     )
 
     # Start the agent in the room
